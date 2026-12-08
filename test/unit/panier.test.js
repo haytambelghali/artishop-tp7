@@ -46,4 +46,12 @@ describe("Panier – calculerTotal", () => {
     const total = calculerTotal(quatreTajines, { ville: "Rabat" });
     expect(total).to.equal(1000);
   });
+
+  it("TC07 – applique RAMADAN20 une seule fois (2 tajines, Rabat, RAMADAN20 x2 -> 435 MAD)", () => {
+    const total = calculerTotal(panierBase, {
+      ville: "Rabat",
+      codes: ["RAMADAN20", "RAMADAN20"]
+    });
+    expect(total).to.equal(435);
+  });
 });
