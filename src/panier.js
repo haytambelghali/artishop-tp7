@@ -4,7 +4,7 @@
 const fraisParVille = require("./data/delivery");
 
 const PROMOS = { RAMADAN20: 0.2, BIENVENUE10: 0.1 };
-const SEUIL_LIVRAISON_GRATUITE = 10000;
+const SEUIL_LIVRAISON_GRATUITE = 1000;
 
 // Une quantité est valide si c'est un entier entre 1 et le stock disponible
 function verifierQuantite(quantite, stock) {
