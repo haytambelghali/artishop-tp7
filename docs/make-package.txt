@@ -1,3 +1,51 @@
-﻿mkdir -p dist
-tar -czf dist/artishop-1.1.0.tar.gz src public package.json package-lock.json README.md
-"Archive cr├®├®e : dist/artishop-1.1.0.tar.gz"
+﻿npx mocha "test/unit/**/*.test.js"
+
+
+  Commande ÔÇô paiement simul├® (stub)
+    [32mÔ£ö[39m retourne le statut PAYEE et d├®bite le bon montant quand le paiement est accept├®
+    [32mÔ£ö[39m retourne le statut REFUSEE quand le paiement est refus├®
+
+  Panier ÔÇô verifierQuantite
+    [32mÔ£ö[39m TC01 ÔÇô refuse une quantit├® de 0 (limite basse invalide)
+    [32mÔ£ö[39m TC02 ÔÇô accepte une quantit├® de 1 (limite basse valide)
+    [32mÔ£ö[39m TC03 ÔÇô accepte une quantit├® de 12 (limite haute valide)
+    [32mÔ£ö[39m TC04 ÔÇô refuse une quantit├® de 13 (limite haute invalide, stock insuffisant)
+
+  Panier ÔÇô calculerTotal
+    [32mÔ£ö[39m applique RAMADAN20 (ÔêÆ20 %)
+    [32mÔ£ö[39m TC05 ÔÇô livraison payante sous 1 000 MAD (2 tajines ├á 250, Rabat -> 535 MAD)
+    [32mÔ£ö[39m TC06 ÔÇô livraison offerte d├¿s 1 000 MAD (4 tajines ├á 250, Rabat -> 1 000 MAD)
+    1) TC07 ÔÇô applique RAMADAN20 une seule fois (2 tajines, Rabat, RAMADAN20 x2 -> 435 MAD)
+
+
+  9 passing (26ms)
+  1 failing
+
+  1) Panier ÔÇô calculerTotal
+       TC07 ÔÇô applique RAMADAN20 une seule fois (2 tajines, Rabat, RAMADAN20 x2 -> 435 MAD):
+
+      AssertionError: expected 355 to equal 435
+      + expected - actual
+
+      -355
+      +435
+      
+      at Context.<anonymous> (test\unit\panier.test.js:52:22)
+      at callFn (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:360:23)
+      at Test.run (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:348:7)
+      at Runner.runTest (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:809:10)
+      at file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:949:12
+      at next (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:724:14)
+      at file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:734:7
+      at next (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:595:14)
+      at cbHookRun (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:682:7)
+      at done (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:304:7)
+      at callFn (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:385:9)
+      at Hook.run (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runnable.js:348:7)
+      at next (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:619:10)
+      at Immediate._onImmediate (file:///C:/Users/Lenovo/Desktop/artishop-depart-seance7/node_modules/mocha/lib/runner.js:702:5)
+      at process.processImmediate (node:internal/timers:574:21)
+
+
+
+make: *** [test-unit] Erreur 1
