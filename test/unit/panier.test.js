@@ -25,19 +25,16 @@ describe("Panier – calculerTotal", () => {
   let panierBase;
 
   beforeEach(() => {
-    // Panier commun : 2 tajines à 250 MAD
     panierBase = [{ price: 250, quantity: 2 }];
   });
 
   it("applique RAMADAN20 (−20 %)", () => {
     const total = calculerTotal(panierBase, { ville: "Rabat", codes: ["RAMADAN20"] });
-    // 500 × 0,8 + 35
     expect(total).to.equal(435);
   });
 
   it("TC05 – livraison payante sous 1 000 MAD (2 tajines à 250, Rabat -> 535 MAD)", () => {
     const total = calculerTotal(panierBase, { ville: "Rabat" });
-    // 500 + 35
     expect(total).to.equal(535);
   });
 
