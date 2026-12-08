@@ -4,7 +4,7 @@
 const fraisParVille = require("./data/delivery");
 
 const PROMOS = { RAMADAN20: 0.2, BIENVENUE10: 0.1 };
-const SEUIL_LIVRAISON_GRATUITE = 1000;
+const SEUIL_LIVRAISON_GRATUITE = 10000;
 
 // Une quantité est valide si c'est un entier entre 1 et le stock disponible
 function verifierQuantite(quantite, stock) {
@@ -23,7 +23,7 @@ function sousTotal(lignes) {
 
 // Applique les codes promo saisis par le client (une seule fois chacun).
 function appliquerPromos(montant, codes = []) {
-  const codesUniques = codes
+  const codesUniques = [...new Set(codes)];
   for (const code of codesUniques) {
     if (!(code in PROMOS)) {
       throw new Error(`Code promo inconnu : ${code}`);
